@@ -49,12 +49,12 @@ theta = 10;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %Minimale und maximale Amplitude der Trainingsdaten
-min_ampl = -50;  %-1;
-max_ampl =  50;  % 1;
+min_ampl = -10;  %-1;
+max_ampl =  10;  % 1;
 
 %Minimaler und maximaler Zeitbereich des APRBS-Signals in Sekunden
-t_min = 0.01;  %T;
-t_max = 0.05;  %25*T;
+t_min = 0.1;  %T;
+t_max = 0.5;  %25*T;
 
 
 
@@ -66,7 +66,7 @@ t_max = 0.05;  %25*T;
 numofinputs = 1;
 
 %Zahl der Schichten
-numoflayers = 4;
+numoflayers = 3;
 
 %Ausgabe der Gewichte (und Verwaltungsmatrizen) nach der Simulation
 print_weights = 1;
@@ -118,27 +118,22 @@ tp = tp_input(train_length/T,[t_min,t_max],[min_ampl,max_ampl],T);        %
 [DL,ldel] = setDL(2,3,[1:2],DL,ldel);
 [DL,ldel] = setDL(3,2,[0],DL,ldel);         %Normale Forward connection
 [DL,ldel] = setDL(3,3,[1:2],DL,ldel);
-[DL,ldel] = setDL(4,3,[0],DL,ldel);         %Normale Forward connection
-%[DL,ldel] = setDL(1,3,[1:2],DL,ldel);
-[DL,ldel] = setDL(1,4,[1:3],DL,ldel);
-[DL,ldel] = setDL(2,4,[1:2],DL,ldel);
-[DL,ldel] = setDL(3,4,[1:2],DL,ldel);
-[DL,ldel] = setDL(4,4,[1:2],DL,ldel);
+[DL,ldel] = setDL(1,3,[1:2],DL,ldel);
+
 
 %Dimensionen der Eingänge
 R(1) = 1;
 
 %Zahl der Neuronen pro Schicht
-S(1) = 4;
-S(2) = 4;
-S(3) = 4;
-S(4) = 1;
+S(1) = 6;
+S(2) = 6;
+S(3) = 1;
 
 %layer outputs compared to target
-U_target(4) = 1;
+U_target(3) = 1;
 
 %layer outputs lead out of S-Function
-U_out(4) = 1;
+U_out(3) = 1;
 
 
 

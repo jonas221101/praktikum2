@@ -1,0 +1,1 @@
+In der Ini ist die Modellstruktur gespeichert, die muss auf jeden Fall in die Ausarbeitung
