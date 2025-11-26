@@ -7,7 +7,13 @@
 
 clear all;
 clc;
-
+m1 = 2;
+m2 = 3;
+L1 = 1.2;
+L2 = 1.6;
+g = 9.81;
+theta1_0 = 22.5;
+theta2_0 = -22.5;
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -43,12 +49,12 @@ theta = 10;
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %Minimale und maximale Amplitude der Trainingsdaten
-min_ampl = -10;  %-1;
-max_ampl =  10;  % 1;
+min_ampl = -20;  %-1;
+max_ampl =  20;  % 1;
 
 %Minimaler und maximaler Zeitbereich des APRBS-Signals in Sekunden
 t_min = 0.01;  %T;
-t_max = 0.25;  %25*T;
+t_max = 0.05;  %25*T;
 
 
 
@@ -100,7 +106,7 @@ tp = tp_input(train_length/T,[t_min,t_max],[min_ampl,max_ampl],T);        %
 
 %Delay Lines an den Eingängen
 %[DI, idel] = setDI(toLayer, fromLayer, delayVector, DI, idel)
-[DI,idel] = setDI(1,1,[1:2],DI,idel);
+[DI,idel] = setDI(1,1,[0:4],DI,idel);
 
 %Delay Lines zwischen den Layern
 %[DL, ldel] = setDL(toLayer, fromLayer, delayVector, DL, ldel)
@@ -112,13 +118,16 @@ tp = tp_input(train_length/T,[t_min,t_max],[min_ampl,max_ampl],T);        %
 [DL,ldel] = setDL(2,3,[1:2],DL,ldel);
 [DL,ldel] = setDL(3,2,[0],DL,ldel);         %Normale Forward connection
 [DL,ldel] = setDL(3,3,[1:2],DL,ldel);
+%[DL,ldel] = setDL(4,3,[0],DL,ldel);         %Normale Forward connection
+[DL,ldel] = setDL(1,3,[1:3],DL,ldel);
+
 
 %Dimensionen der Eingänge
 R(1) = 1;
 
 %Zahl der Neuronen pro Schicht
-S(1) = 2;
-S(2) = 2;
+S(1) = 4;
+S(2) = 4;
 S(3) = 1;
 
 %layer outputs compared to target
